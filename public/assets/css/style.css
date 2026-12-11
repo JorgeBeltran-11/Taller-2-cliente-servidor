@@ -7,8 +7,12 @@
 
 /* Variables CSS para colores con buen contraste */
 :root {
-    --primary-color: #2563eb;
-    --primary-dark: #1e40af;
+    /* Morado: encabezado del sitio y de las tablas (texto blanco legible) */
+    --primary-color: #7c3aed;
+    --primary-dark: #5b21b6;
+    /* Celeste: botones principales ("Nuevo ...") en todas las secciones */
+    --celeste-color: #0284c7;
+    --celeste-dark: #0369a1;
     --secondary-color: #64748b;
     --success-color: #10b981;
     --danger-color: #ef4444;
@@ -48,12 +52,14 @@ body {
 }
 
 .header .container {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -78,10 +84,11 @@ body {
     background-color: var(--primary-dark);
 }
 
-/* Container principal */
+/* Container principal: ventana centrada dentro de la página (todas las secciones) */
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
     padding: 0 1rem;
     width: 100%;
 }
@@ -89,6 +96,15 @@ body {
 .main {
     flex: 1;
     padding: 2rem 0;
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Salto/separación entre el título de la sección y el botón/formulario */
+.main h2 {
+    margin-bottom: 1.25rem;
 }
 
 /* Alertas - Mensajes del SERVIDOR al CLIENTE */
@@ -125,13 +141,14 @@ body {
     text-align: center;
 }
 
+/* Botón principal en celeste (todos los "Nuevo ..." / guardar / acciones principales) */
 .btn-primary {
-    background-color: var(--primary-color);
+    background-color: var(--celeste-color);
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-dark);
+    background-color: var(--celeste-dark);
 }
 
 .btn-secondary {
@@ -157,14 +174,15 @@ body {
     font-size: 0.75rem;
 }
 
-/* Acciones */
+/* Acciones: separación entre el botón y la tabla/formulario siguiente */
 .actions {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
 }
 
 /* Tablas - Muestran datos del SERVIDOR */
 .table {
     width: 100%;
+    margin: 0 auto;
     background-color: var(--bg-color);
     border-collapse: collapse;
     box-shadow: var(--shadow);
@@ -172,6 +190,7 @@ body {
     overflow: hidden;
 }
 
+/* Encabezado de tabla en morado con texto blanco legible (todas las secciones) */
 .table thead {
     background-color: var(--primary-color);
     color: white;
@@ -234,6 +253,7 @@ body {
     border-radius: 8px;
     box-shadow: var(--shadow);
     max-width: 600px;
+    margin: 0 auto;
 }
 
 .form-group {
@@ -264,7 +284,7 @@ body {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
 }
 
 .form-group input.error,

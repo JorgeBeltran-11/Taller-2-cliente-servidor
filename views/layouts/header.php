@@ -4,17 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Gestión de Gimnasio</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style.css?v=3">
 </head>
 <body>
     <!-- CLIENTE: Esta es la interfaz que el usuario ve en su navegador -->
     <header class="header">
         <div class="container">
-            <h1 class="logo">🏋️ Gimnasio MVC</h1>
+            <h1 class="logo">🏋️ Gimnasio UTPL</h1>
             <nav class="nav">
-                <a href="/index.php?controller=member&action=index" class="nav-link">Miembros</a>
-                <a href="/index.php?controller=class&action=index" class="nav-link">Clases</a>
-                <a href="/index.php?controller=payment&action=index" class="nav-link">Pagos</a>
                 <a href="/index.php?controller=service&action=index" class="nav-link">Servicios</a>
                 <a href="/index.php?controller=locker&action=index" class="nav-link">Casilleros</a>
                 <a href="/index.php?controller=routine&action=index" class="nav-link">Rutinas</a>
