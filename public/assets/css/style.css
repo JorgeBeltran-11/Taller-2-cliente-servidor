@@ -13,9 +13,6 @@
     /* Azul original: barra superior del sitio en todas las secciones */
     --header-color: #2563eb;
     --header-dark: #1e40af;
-    /* Celeste claro: botones principales ("+ Nuevo ..."), texto/signo en blanco */
-    --celeste-color: #0ea5e9;
-    --celeste-dark: #0284c7;
     --secondary-color: #64748b;
     --success-color: #10b981;
     --danger-color: #ef4444;
@@ -144,14 +141,14 @@ body {
     text-align: center;
 }
 
-/* Botón principal en celeste claro (todos los "+ Nuevo ..."); el signo "+" y el texto van en blanco */
+/* Botón principal en el mismo azul de la franja superior ("+ Nuevo ...", guardar, etc.) */
 .btn-primary {
-    background-color: var(--celeste-color);
+    background-color: var(--header-color);
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: var(--celeste-dark);
+    background-color: var(--header-dark);
 }
 
 .btn-secondary {
