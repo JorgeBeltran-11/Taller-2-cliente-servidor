@@ -176,6 +176,21 @@ RewriteRule ^(.*)$ index.php [QSA,L]
 - Relación con miembros y tipos de membresía
 - Historial de pagos
 
+### Módulos del Taller #2 (6 grupos, mismo estilo Cliente-Servidor + MVC)
+
+Ver detalle en `MODULOS_TALLER2.md` y guion de video en `GUIA_VIDEO_5MIN.md`.
+
+- **Grupo #1 Servicios** (`controller=service`): CRUD, nombre único, precio/duración validados en servidor.
+- **Grupo #2 Casilleros** (`controller=locker`): CRUD + asignación a miembro y acción **Liberar**.
+- **Grupo #3 Rutinas de ejercicios** (`controller=routine`): ejercicios por miembro/día (series, repeticiones, peso).
+- **Grupo #4 Alimentación - dieta semanal** (`controller=mealplan`): comidas por día/tipo, calorías y proteína.
+- **Grupo #5 Accesos** (`controller=access`): registro entrada/salida, método (tarjeta/QR/huella/manual) y acción **Registrar salida**.
+- **Grupo #6 Productos gym** (`controller=product`): CRUD de tienda, categoría, stock (alerta si es bajo).
+
+En Windows (2 nodos simulados) puedes usar `.\run-windows.ps1` o Docker
+(`docker compose up -d db servidor`). La configuración de BD se lee de las
+variables de entorno `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_PORT`.
+
 ## 🔄 Flujo de Comunicación Cliente-Servidor
 
 ```

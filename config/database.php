@@ -12,21 +12,28 @@ class Database {
     private $connection;
     
     // Configuración de conexión - SERVIDOR
-    // Nota: En macOS con Homebrew, PostgreSQL usa el usuario actual como superusuario
-    private const DB_HOST = 'localhost';
-    private const DB_NAME = 'gimnasio_db';
-    private const DB_USER = 'xavicrip';  // Usuario actual (cambiar si es necesario)
-    private const DB_PASS = '';           // Sin contraseña para usuario local
-    private const DB_PORT = '5432';
-    
+    // Se lee de variables de entorno (DB_HOST, DB_NAME, DB_USER, DB_PASS, DB_PORT)
+    // para no dejar credenciales fijas en el código (criterio DevSecOps).
+    // Valores por defecto para desarrollo local en Windows/Linux/macOS.
+    private static function env(string $name, string $default): string
+    {
+        $value = getenv($name);
+        return ($value === false || $value === '') ? $default : $value;
+    }
+
     /**
      * Constructor privado para implementar patrón Singleton
      * Solo permite una conexión a la base de datos
      */
     private function __construct() {
         try {
-            $dsn = "pgsql:host=" . self::DB_HOST . ";port=" . self::DB_PORT . ";dbname=" . self::DB_NAME;
-            $this->connection = new PDO($dsn, self::DB_USER, self::DB_PASS, [
+            $host = self::env('DB_HOST', 'localhost');
+            $port = self::env('DB_PORT', '5432');
+            $dbname = self::env('DB_NAME', 'gimnasio_db');
+            $user = self::env('DB_USER', 'postgres');
+            $pass = self::env('DB_PASS', '');
+            $dsn = "pgsql:host=" . $host . ";port=" . $port . ";dbname=" . $dbname;
+            $this->connection = new PDO($dsn, $user, $pass, [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false

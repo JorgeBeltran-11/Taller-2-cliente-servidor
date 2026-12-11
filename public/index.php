@@ -42,7 +42,14 @@ $action = $_GET['action'] ?? 'index';
 $controllers = [
     'member' => 'MemberController',
     'class' => 'ClassController',
-    'payment' => 'PaymentController'
+    'payment' => 'PaymentController',
+    // Taller #2 - 6 módulos nuevos (mismo estilo Cliente-Servidor + MVC)
+    'service' => 'ServiceController',          // Grupo #1: Servicios
+    'locker' => 'LockerController',            // Grupo #2: Casilleros
+    'routine' => 'ExerciseRoutineController',  // Grupo #3: Rutinas de ejercicios
+    'mealplan' => 'MealPlanController',        // Grupo #4: Alimentación / dieta semanal
+    'access' => 'AccessLogController',         // Grupo #5: Accesos
+    'product' => 'ProductController'           // Grupo #6: Productos gym
 ];
 
 // SERVIDOR: Valida que el controlador existe
