@@ -36,9 +36,10 @@ $statusLabels = [
                 <td colspan="7" class="text-center">No hay casilleros registrados</td>
             </tr>
         <?php else: ?>
+            <?php $rowNumber = 1; ?>
             <?php foreach ($lockers as $locker): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($locker['id']); ?></td>
+                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($locker['locker_number']); ?></td>
                     <td><?php echo htmlspecialchars($locker['location'] ?? '-'); ?></td>
                     <td>

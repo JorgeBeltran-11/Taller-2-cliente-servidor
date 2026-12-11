@@ -32,9 +32,10 @@ require_once __DIR__ . '/../layouts/header.php';
                 <td colspan="7" class="text-center">No hay clases registradas</td>
             </tr>
         <?php else: ?>
+            <?php $rowNumber = 1; ?>
             <?php foreach ($classes as $class): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($class['id']); ?></td>
+                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($class['name']); ?></td>
                     <td><?php echo htmlspecialchars($class['instructor']); ?></td>
                     <td><?php echo htmlspecialchars(date('H:i', strtotime($class['schedule_time']))); ?></td>

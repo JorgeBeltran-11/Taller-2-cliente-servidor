@@ -166,8 +166,7 @@ CREATE TABLE IF NOT EXISTS products (
 INSERT INTO services (name, description, price, duration_minutes) VALUES
     ('Entrenamiento personalizado', 'Sesión 1 a 1 con entrenador', 30.00, 60),
     ('Sesión de sauna', 'Acceso a sauna por sesión', 15.00, 30),
-    ('Masaje deportivo', 'Masaje de recuperación muscular', 25.00, 45),
-    ('Asesoría nutricional', 'Plan de alimentación personalizado', 20.00, 45)
+    ('Masaje deportivo', 'Masaje de recuperación muscular', 25.00, 45)
 ON CONFLICT (name) DO NOTHING;
 
 -- Datos de ejemplo: Grupo #2 Casilleros
@@ -175,8 +174,7 @@ INSERT INTO lockers (locker_number, location, status, member_id, assigned_at) VA
     ('A-01', 'Vestidor principal', 'available', NULL, NULL),
     ('A-02', 'Vestidor principal', 'occupied',
         (SELECT id FROM members WHERE email = 'juan.perez@email.com'), CURRENT_DATE),
-    ('B-01', 'Vestidor principal', 'available', NULL, NULL),
-    ('B-02', 'Vestidor principal', 'maintenance', NULL, NULL)
+    ('B-01', 'Vestidor principal', 'available', NULL, NULL)
 ON CONFLICT (locker_number) DO NOTHING;
 
 -- Datos de ejemplo: Grupo #3 Rutinas de ejercicios
@@ -188,9 +186,7 @@ VALUES
     ((SELECT id FROM members WHERE email = 'juan.perez@email.com'),
         'Volumen Semana 1', 'Sentadilla', 'Piernas', 'Lunes', 4, 8, 80.00, 'Técnica primero'),
     ((SELECT id FROM members WHERE email = 'juan.perez@email.com'),
-        'Volumen Semana 1', 'Dominadas', 'Espalda', 'Miercoles', 4, 8, NULL, 'Agarrar ancho'),
-    ((SELECT id FROM members WHERE email = 'maria.garcia@email.com'),
-        'Movilidad y yoga', 'Saludo al sol', 'Cuerpo completo', 'Martes', 3, 12, NULL, 'Respiración lenta')
+        'Volumen Semana 1', 'Dominadas', 'Espalda', 'Miercoles', 4, 8, NULL, 'Agarrar ancho')
 ON CONFLICT (member_id, routine_name, exercise_name, day_of_week) DO NOTHING;
 
 -- Datos de ejemplo: Grupo #4 Alimentación (dieta semanal)
@@ -202,9 +198,7 @@ VALUES
     ((SELECT id FROM members WHERE email = 'juan.perez@email.com'),
         'Lunes', 'Almuerzo', 'Arroz, pollo a la plancha y verduras', 650, 45.00, '2024-01-15', ''),
     ((SELECT id FROM members WHERE email = 'juan.perez@email.com'),
-        'Lunes', 'Cena', 'Ensalada de atún con papa', 500, 35.00, '2024-01-15', 'Ligera'),
-    ((SELECT id FROM members WHERE email = 'maria.garcia@email.com'),
-        'Martes', 'Desayuno', 'Yogur griego con granola y fresas', 380, 18.00, '2024-01-15', '')
+        'Lunes', 'Cena', 'Ensalada de atún con papa', 500, 35.00, '2024-01-15', 'Ligera')
 ON CONFLICT (member_id, day_of_week, meal_type, week_start) DO NOTHING;
 
 -- Datos de ejemplo: Grupo #5 Accesos
@@ -213,15 +207,15 @@ VALUES
     ((SELECT id FROM members WHERE email = 'juan.perez@email.com'),
         CURRENT_DATE, '07:00', '08:30', 'tarjeta', 'Ingreso matutino'),
     ((SELECT id FROM members WHERE email = 'maria.garcia@email.com'),
-        CURRENT_DATE, '18:00', NULL, 'qr', 'Aún dentro del gimnasio')
+        CURRENT_DATE, '18:00', NULL, 'qr', 'Aún dentro del gimnasio'),
+    ((SELECT id FROM members WHERE email = 'carlos.lopez@email.com'),
+        CURRENT_DATE, '07:30', '08:45', 'tarjeta', 'Ingreso matutino')
 ON CONFLICT DO NOTHING;
 
 -- Datos de ejemplo: Grupo #6 Productos gym
 INSERT INTO products (name, category, brand, description, price, stock) VALUES
     ('Proteína Whey 1kg', 'Suplementos', 'GymFuel', 'Proteína en polvo sabor vainilla', 65.00, 20),
     ('Creatina monohidratada 300g', 'Suplementos', 'GymFuel', 'Creatina para fuerza', 35.00, 3),
-    ('Botella de agua 750ml', 'Bebidas', 'Hydra', 'Botella reutilizable', 3.00, 100),
-    ('Camiseta logo gimnasio', 'Ropa', 'GymWear', 'Talla M, algodón', 18.00, 12),
-    ('Guantes de entrenamiento', 'Accesorios', 'GripPro', 'Guantes con refuerzo', 15.00, 8)
+    ('Botella de agua 750ml', 'Bebidas', 'Hydra', 'Botella reutilizable', 3.00, 100)
 ON CONFLICT (name) DO NOTHING;
 

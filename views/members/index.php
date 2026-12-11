@@ -35,9 +35,10 @@ require_once __DIR__ . '/../layouts/header.php';
                 <td colspan="7" class="text-center">No hay miembros registrados</td>
             </tr>
         <?php else: ?>
+            <?php $rowNumber = 1; ?>
             <?php foreach ($members as $member): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($member['id']); ?></td>
+                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($member['name']); ?></td>
                     <td><?php echo htmlspecialchars($member['email']); ?></td>
                     <td><?php echo htmlspecialchars($member['phone'] ?? '-'); ?></td>

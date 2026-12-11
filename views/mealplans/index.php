@@ -15,6 +15,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <table class="table">
     <thead>
         <tr>
+            <th>ID</th>
             <th>Miembro</th>
             <th>Día</th>
             <th>Tipo de comida</th>
@@ -28,11 +29,13 @@ require_once __DIR__ . '/../layouts/header.php';
     <tbody>
         <?php if (empty($meals)): ?>
             <tr>
-                <td colspan="8" class="text-center">No hay comidas registradas en la dieta semanal</td>
+                <td colspan="9" class="text-center">No hay comidas registradas en la dieta semanal</td>
             </tr>
         <?php else: ?>
+            <?php $rowNumber = 1; ?>
             <?php foreach ($meals as $meal): ?>
                 <tr>
+                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($meal['member_name']); ?></td>
                     <td><?php echo htmlspecialchars($meal['day_of_week']); ?></td>
                     <td><?php echo htmlspecialchars($meal['meal_type']); ?></td>

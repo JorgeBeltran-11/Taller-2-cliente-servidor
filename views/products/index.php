@@ -16,6 +16,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <table class="table">
     <thead>
         <tr>
+            <th>ID</th>
             <th>Nombre</th>
             <th>Categoría</th>
             <th>Marca</th>
@@ -28,11 +29,13 @@ require_once __DIR__ . '/../layouts/header.php';
     <tbody>
         <?php if (empty($products)): ?>
             <tr>
-                <td colspan="7" class="text-center">No hay productos registrados</td>
+                <td colspan="8" class="text-center">No hay productos registrados</td>
             </tr>
         <?php else: ?>
+            <?php $rowNumber = 1; ?>
             <?php foreach ($products as $product): ?>
                 <tr>
+                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($product['name']); ?></td>
                     <td><?php echo htmlspecialchars($product['category']); ?></td>
                     <td><?php echo htmlspecialchars($product['brand'] ?? '-'); ?></td>

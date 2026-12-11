@@ -30,9 +30,10 @@ require_once __DIR__ . '/../layouts/header.php';
                 <td colspan="7" class="text-center">No hay servicios registrados</td>
             </tr>
         <?php else: ?>
+            <?php $rowNumber = 1; ?>
             <?php foreach ($services as $service): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($service['id']); ?></td>
+                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($service['name']); ?></td>
                     <td><?php echo htmlspecialchars($service['description'] ?? '-'); ?></td>
                     <td>$<?php echo htmlspecialchars($service['price']); ?></td>
