@@ -9,7 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <h2>Gestión de Servicios</h2>
 
 <div class="actions">
-    <a href="/index.php?controller=service&action=create" class="btn btn-primary">➕ Nuevo Servicio</a>
+    <a href="/index.php?controller=service&action=create" class="btn btn-primary">+ Nuevo Servicio</a>
 </div>
 
 <table class="table">

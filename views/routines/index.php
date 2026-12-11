@@ -9,7 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <h2>Gestión de Rutinas de Ejercicios</h2>
 
 <div class="actions">
-    <a href="/index.php?controller=routine&action=create" class="btn btn-primary">➕ Nuevo Ejercicio en Rutina</a>
+    <a href="/index.php?controller=routine&action=create" class="btn btn-primary">+ Nuevo Ejercicio en Rutina</a>
 </div>
 
 <table class="table">

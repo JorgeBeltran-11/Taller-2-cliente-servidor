@@ -17,7 +17,7 @@ $methodLabels = [
 <h2>Gestión de Accesos</h2>
 
 <div class="actions">
-    <a href="/index.php?controller=access&action=create" class="btn btn-primary">➕ Registrar Acceso</a>
+    <a href="/index.php?controller=access&action=create" class="btn btn-primary">+ Registrar Acceso</a>
 </div>
 
 <table class="table">

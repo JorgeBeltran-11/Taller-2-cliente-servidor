@@ -9,7 +9,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <h2>Gestión de Alimentación - Dieta Semanal</h2>
 
 <div class="actions">
-    <a href="/index.php?controller=mealplan&action=create" class="btn btn-primary">➕ Nueva Comida</a>
+    <a href="/index.php?controller=mealplan&action=create" class="btn btn-primary">+ Nueva Comida</a>
 </div>
 
 <table class="table">

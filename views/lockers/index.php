@@ -15,7 +15,7 @@ $statusLabels = [
 <h2>Gestión de Casilleros</h2>
 
 <div class="actions">
-    <a href="/index.php?controller=locker&action=create" class="btn btn-primary">➕ Nuevo Casillero</a>
+    <a href="/index.php?controller=locker&action=create" class="btn btn-primary">+ Nuevo Casillero</a>
 </div>
 
 <table class="table">

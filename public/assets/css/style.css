@@ -7,12 +7,15 @@
 
 /* Variables CSS para colores con buen contraste */
 :root {
-    /* Morado: encabezado del sitio y de las tablas (texto blanco legible) */
+    /* Morado: encabezados de las tablas (texto blanco legible) */
     --primary-color: #7c3aed;
     --primary-dark: #5b21b6;
-    /* Celeste: botones principales ("Nuevo ...") en todas las secciones */
-    --celeste-color: #0284c7;
-    --celeste-dark: #0369a1;
+    /* Azul original: barra superior del sitio en todas las secciones */
+    --header-color: #2563eb;
+    --header-dark: #1e40af;
+    /* Celeste claro: botones principales ("+ Nuevo ..."), texto/signo en blanco */
+    --celeste-color: #0ea5e9;
+    --celeste-dark: #0284c7;
     --secondary-color: #64748b;
     --success-color: #10b981;
     --danger-color: #ef4444;
@@ -45,7 +48,7 @@ body {
 
 /* Header - CLIENTE */
 .header {
-    background-color: var(--primary-color);
+    background-color: var(--header-color);
     color: white;
     padding: 1rem 0;
     box-shadow: var(--shadow-md);
@@ -81,7 +84,7 @@ body {
 }
 
 .nav-link:hover {
-    background-color: var(--primary-dark);
+    background-color: var(--header-dark);
 }
 
 /* Container principal: ventana centrada dentro de la página (todas las secciones) */
@@ -141,7 +144,7 @@ body {
     text-align: center;
 }
 
-/* Botón principal en celeste (todos los "Nuevo ..." / guardar / acciones principales) */
+/* Botón principal en celeste claro (todos los "+ Nuevo ..."); el signo "+" y el texto van en blanco */
 .btn-primary {
     background-color: var(--celeste-color);
     color: white;
@@ -244,6 +247,12 @@ body {
 .badge-warning {
     background-color: #fef3c7;
     color: #92400e;
+}
+
+/* Estado suspendido: rojo legible */
+.badge-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
 }
 
 /* Formularios - CLIENTE captura datos y los envía al SERVIDOR */

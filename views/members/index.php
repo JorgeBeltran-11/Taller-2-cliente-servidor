@@ -13,7 +13,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
 <!-- CLIENTE: Botón que envía petición GET al SERVIDOR -->
 <div class="actions">
-    <a href="/index.php?controller=member&action=create" class="btn btn-primary">➕ Nuevo Miembro</a>
+    <a href="/index.php?controller=member&action=create" class="btn btn-primary">+ Nuevo Miembro</a>
 </div>
 
 <!-- CLIENTE: Tabla que muestra datos recibidos del SERVIDOR -->
@@ -43,8 +43,8 @@ require_once __DIR__ . '/../layouts/header.php';
                     <td><?php echo htmlspecialchars($member['phone'] ?? '-'); ?></td>
                     <td><?php echo htmlspecialchars($member['registration_date']); ?></td>
                     <td>
-                        <span class="badge badge-<?php echo $member['status'] === 'active' ? 'success' : 'warning'; ?>">
-                            <?php echo htmlspecialchars($member['status']); ?>
+                        <span class="badge badge-<?php echo htmlspecialchars($member['status'] === 'active' ? 'success' : ($member['status'] === 'suspended' ? 'danger' : 'warning')); ?>">
+                            <?php echo htmlspecialchars(ucfirst(strtolower($member['status']))); ?>
                         </span>
                     </td>
                     <td class="actions-cell">

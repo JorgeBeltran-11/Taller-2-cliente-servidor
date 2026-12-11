@@ -10,7 +10,7 @@ require_once __DIR__ . '/../layouts/header.php';
 <h2>Gestión de Productos del Gym</h2>
 
 <div class="actions">
-    <a href="/index.php?controller=product&action=create" class="btn btn-primary">➕ Nuevo Producto</a>
+    <a href="/index.php?controller=product&action=create" class="btn btn-primary">+ Nuevo Producto</a>
 </div>
 
 <table class="table">
