@@ -23,7 +23,6 @@ $methodLabels = [
 <table class="table">
     <thead>
         <tr>
-            <th>ID</th>
             <th>Miembro</th>
             <th>Fecha</th>
             <th>Entrada</th>
@@ -36,13 +35,11 @@ $methodLabels = [
     <tbody>
         <?php if (empty($accesses)): ?>
             <tr>
-                <td colspan="8" class="text-center">No hay accesos registrados</td>
+                <td colspan="7" class="text-center">No hay accesos registrados</td>
             </tr>
         <?php else: ?>
-            <?php $rowNumber = 1; ?>
             <?php foreach ($accesses as $access): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($access['member_name']); ?></td>
                     <td><?php echo htmlspecialchars($access['access_date']); ?></td>
                     <td><?php echo htmlspecialchars($access['entry_time']); ?></td>

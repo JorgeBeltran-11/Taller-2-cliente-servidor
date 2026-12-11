@@ -15,7 +15,6 @@ require_once __DIR__ . '/../layouts/header.php';
 <table class="table">
     <thead>
         <tr>
-            <th>ID</th>
             <th>Miembro</th>
             <th>Rutina</th>
             <th>Ejercicio</th>
@@ -29,13 +28,11 @@ require_once __DIR__ . '/../layouts/header.php';
     <tbody>
         <?php if (empty($routines)): ?>
             <tr>
-                <td colspan="9" class="text-center">No hay rutinas registradas</td>
+                <td colspan="8" class="text-center">No hay rutinas registradas</td>
             </tr>
         <?php else: ?>
-            <?php $rowNumber = 1; ?>
             <?php foreach ($routines as $routine): ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($rowNumber++); ?></td>
                     <td><?php echo htmlspecialchars($routine['member_name']); ?></td>
                     <td><?php echo htmlspecialchars($routine['routine_name']); ?></td>
                     <td><?php echo htmlspecialchars($routine['exercise_name']); ?></td>
