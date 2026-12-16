@@ -1,0 +1,62 @@
+VALIDACIÓN CLIENTE-SERVIDOR — 2 NODOS
+Fecha: 2026-12-16 16:12:51
+Equipo (pareja): Jorge Beltran, Julio Maldonado
+
+== Nodo servidor: comandos ejecutados en la PC servidor ==
+$ ipconfig  (extracto Wi-Fi)
+   Direcci�n IPv4. . . . . . . . . . . . . . : 172.28.176.1
+   Puerta de enlace predeterminada . . . . . :
+   Direcci�n IPv4. . . . . . . . . . . . . . : 172.25.32.1
+   Puerta de enlace predeterminada . . . . . :
+   Direcci�n IPv4 de configuraci�n autom�tica: 169.254.124.106
+   Puerta de enlace predeterminada . . . . . :
+Adaptador de LAN inal�mbrica Wi-Fi:
+   Direcci�n IPv4. . . . . . . . . . . . . . : 172.17.167.126
+   Puerta de enlace predeterminada . . . . . : 172.17.160.11
+IPv4 Wi-Fi detectada (IP del nodo servidor): 172.17.167.126
+
+$ docker compose ps
+NAME                IMAGE                      COMMAND                  SERVICE    CREATED      STATUS                   PORTS
+gimnasio-db         postgres:16                "docker-entrypoint.s…"   db         5 days ago   Up 2 minutes (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+gimnasio-servidor   clienteservidor-servidor   "docker-php-entrypoi…"   servidor   5 days ago   Up 2 minutes             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+
+== Peticiones HTTP del cliente al servidor ==
+Cliente A: navegador/HTTP en la misma PC (localhost). Cliente B: proceso HTTP hacia la IP LAN del servidor.
+GET http://localhost:8000/index.php?controller=service&action=index -> 200 · Content-Type: text/html · bytes: 6533 · tituloServicios/productos OK
+GET http://172.17.167.126:8000/index.php?controller=service&action=index -> 200 · Content-Type: text/html · bytes: 6533 · tituloServicios/productos OK
+GET http://localhost:8000/index.php?controller=locker&action=index -> 200 · Content-Type: text/html · bytes: 5110 · tituloServicios/productos OK
+GET http://172.17.167.126:8000/index.php?controller=locker&action=index -> 200 · Content-Type: text/html · bytes: 5110 · tituloServicios/productos OK
+GET http://localhost:8000/index.php?controller=routine&action=index -> 200 · Content-Type: text/html · bytes: 4593 · tituloServicios/productos OK
+GET http://172.17.167.126:8000/index.php?controller=routine&action=index -> 200 · Content-Type: text/html · bytes: 4593 · tituloServicios/productos OK
+GET http://localhost:8000/index.php?controller=mealplan&action=index -> 200 · Content-Type: text/html · bytes: 4614 · tituloServicios/productos OK
+GET http://172.17.167.126:8000/index.php?controller=mealplan&action=index -> 200 · Content-Type: text/html · bytes: 4614 · tituloServicios/productos OK
+GET http://localhost:8000/index.php?controller=access&action=index -> 200 · Content-Type: text/html · bytes: 5372 · tituloServicios/productos OK
+GET http://172.17.167.126:8000/index.php?controller=access&action=index -> 200 · Content-Type: text/html · bytes: 5372 · tituloServicios/productos OK
+GET http://localhost:8000/index.php?controller=product&action=index -> 200 · Content-Type: text/html · bytes: 6115 · tituloServicios/productos OK
+GET http://172.17.167.126:8000/index.php?controller=product&action=index -> 200 · Content-Type: text/html · bytes: 6115 · tituloServicios/productos OK
+
+== Conteo de registros por módulo (PostgreSQL del nodo servidor) ==
+access_logs       |     3
+ exercise_routines |     3
+ lockers           |     3
+ meal_plans        |     3
+ products          |     4
+ services          |     5
+
+== Logs del servidor (docker compose logs servidor, filtrado index.php) ==
+gimnasio-servidor  | [Wed Dec 16 21:11:12 2026] 172.19.0.1:38280 [200]: GET /index.php?controller=service&action=index
+gimnasio-servidor  | [Wed Dec 16 21:11:12 2026] 172.19.0.1:38286 [200]: GET /index.php?controller=service&action=index
+gimnasio-servidor  | [Wed Dec 16 21:11:12 2026] 172.19.0.1:38288 [200]: GET /index.php?controller=routine&action=index
+gimnasio-servidor  | [Wed Dec 16 21:11:12 2026] 172.19.0.1:38302 [200]: GET /index.php?controller=product&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:51 2026] 172.19.0.1:37092 [200]: GET /index.php?controller=service&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:52 2026] 172.19.0.1:37098 [200]: GET /index.php?controller=service&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:52 2026] 172.19.0.1:37112 [200]: GET /index.php?controller=locker&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:52 2026] 172.19.0.1:37120 [200]: GET /index.php?controller=locker&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:52 2026] 172.19.0.1:37124 [200]: GET /index.php?controller=routine&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:52 2026] 172.19.0.1:37126 [200]: GET /index.php?controller=routine&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:53 2026] 172.19.0.1:37132 [200]: GET /index.php?controller=mealplan&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:53 2026] 172.19.0.1:37136 [200]: GET /index.php?controller=mealplan&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:53 2026] 172.19.0.1:37150 [200]: GET /index.php?controller=access&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:53 2026] 172.19.0.1:37164 [200]: GET /index.php?controller=access&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:53 2026] 172.19.0.1:37170 [200]: GET /index.php?controller=product&action=index
+gimnasio-servidor  | [Wed Dec 16 21:12:53 2026] 172.19.0.1:37180 [200]: GET /index.php?controller=product&action=index

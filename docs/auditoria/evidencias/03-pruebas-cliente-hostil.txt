@@ -1,0 +1,23 @@
+PRUEBAS DE CLIENTE HOSTIL (POST directo sin pasar por la interfaz) — 2026-12-16 16:12:51
+Equipo (pareja): Jorge Beltran, Julio Maldonado
+Objetivo (CS-005): comprobar que el servidor rechaza datos inválidos aunque el cliente no use el formulario.
+
+### Servicio con nombre duplicado (debe rechazarse)
+POST http://172.17.167.126:8000/index.php?controller=service&action=store
+Datos: {'name': 'Entrenamiento personalizado', 'price': '10'}
+Respuesta: HTTP 200 (url final: http://172.17.167.126:8000/index.php?controller=service&action=store)
+Mensajes esperados: ['Ya existe un servicio con ese nombre'] -> RECHAZADO OK
+
+### Casillero ocupado sin miembro asignado (debe rechazarse)
+POST http://172.17.167.126:8000/index.php?controller=locker&action=store
+Datos: {'locker_number': 'AUDIT-99', 'location': 'auditoria', 'status': 'occupied', 'member_id': ''}
+Respuesta: HTTP 200 (url final: http://172.17.167.126:8000/index.php?controller=locker&action=store)
+Mensajes esperados: ['debe tener un miembro asignado'] -> RECHAZADO OK
+
+### Producto con precio y stock negativos (debe rechazarse)
+POST http://172.17.167.126:8000/index.php?controller=product&action=store
+Datos: {'name': 'Producto auditoria invalido', 'category': 'Accesorios', 'price': '-5', 'stock': '-2'}
+Respuesta: HTTP 200 (url final: http://172.17.167.126:8000/index.php?controller=product&action=store)
+Mensajes esperados: ['no puede ser negativo', 'mayor o igual a 0'] -> RECHAZADO OK
+
+Ninguna de estas pruebas crea registros: el servidor valida antes de escribir (ADR-0004).

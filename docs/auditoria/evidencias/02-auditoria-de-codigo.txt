@@ -1,0 +1,16 @@
+AUDITORÍA DE CÓDIGO — 2026-12-16 16:12:51
+Equipo (pareja): Jorge Beltran, Julio Maldonado
+
+Conteos sobre el código fuente (sin vendor):
+- sentencias prepare() en models+controllers: 57 ocurrencias en 10 archivo(s)
+- consultas ->query() (debe ser 0): 0 ocurrencias en 0 archivo(s)
+- htmlspecialchars() en views: 353 ocurrencias en 26 archivo(s)
+- métodos validate() en controllers: 10 ocurrencias en 10 archivo(s)
+- session_start / $_SESSION (debe ser 0): 0 ocurrencias en 0 archivo(s)
+- funciones peligrosas eval/exec/system/shell_exec/passthru( (debe ser 0): 0 ocurrencias en 0 archivo(s)
+
+Interpretación:
+- 0 consultas ->query(): todo el acceso a datos usa prepare() (contra SQL injection).
+- htmlspecialchars() en vistas: salidas escapadas (contra XSS).
+- Sin session_start/$_SESSION: no hay estado de sesión en el servidor (ADR-0003).
+- validate() por controlador: la validación de negocio vive en el servidor (ADR-0004).
